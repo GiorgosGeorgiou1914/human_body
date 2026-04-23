@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ανθρώπινο Σώμα — Διαδραστικός Οδηγός</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080d1a;
+    --surface: #0f1729;
+    --card: #162035;
+    --border: #1e2d4a;
+    --accent: #00c8ff;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --danger: #f87171;
+    --text: #e2e8f0;
+    --muted: #7c8fa8;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Nunito', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(8, 13, 26, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 80px 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 40%, rgba(0,200,255,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 70%, rgba(167,139,250,0.06) 0%, transparent 60%);
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 1rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-title span { color: var(--accent); }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted); max-width: 520px; line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-btn {
+    display: inline-block; padding: 14px 36px;
+    background: var(--accent); color: var(--bg);
+    font-family: var(--font-body); font-weight: 700; font-size: 0.95rem;
+    border-radius: 50px; text-decoration: none; letter-spacing: 0.05em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,200,255,0.3); }
+
+  /* Floating particles */
+  .particle {
+    position: absolute; border-radius: 50%;
+    background: var(--accent); opacity: 0.15;
+    animation: float linear infinite;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-bottom: 1rem; line-height: 1.2;
+  }
+  .section-sub { color: var(--muted); font-size: 1rem; max-width: 560px; line-height: 1.7; margin-bottom: 3rem; }
+
+  /* ── SYSTEMS GRID ── */
+  .systems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  .system-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .system-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--card-color, var(--accent));
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .system-card:hover::before { opacity: 1; }
+  .system-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--card-color, var(--accent));
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .system-card.active {
+    border-color: var(--card-color, var(--accent));
+    box-shadow: 0 0 0 2px var(--card-color, var(--accent));
+  }
+  .card-icon {
+    font-size: 2rem; margin-bottom: 1rem; display: block;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.1));
+  }
+  .card-title {
+    font-family: var(--font-display); font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .card-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+  .card-facts { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .fact-pill {
+    font-size: 0.72rem; padding: 3px 10px;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.06);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .card-btn {
+    display: inline-block; margin-top: 1.25rem;
+    padding: 8px 20px; border-radius: 50px;
+    background: transparent;
+    border: 1px solid var(--card-color, var(--accent));
+    color: var(--card-color, var(--accent));
+    font-size: 0.82rem; font-weight: 700; font-family: var(--font-body);
+    cursor: pointer; letter-spacing: 0.05em;
+    transition: background 0.2s, color 0.2s;
+  }
+  .card-btn:hover { background: var(--card-color, var(--accent)); color: var(--bg); }
+
+  /* ── MODAL / PANEL ── */
+  .overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .overlay.show { display: flex; }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    width: 100%; max-width: 680px;
+    max-height: 90vh; overflow-y: auto;
+    padding: 2.5rem;
+    position: relative;
+    animation: slideUp 0.3s ease;
+  }
+  .panel-close {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); width: 36px; height: 36px;
+    border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .panel-close:hover { color: var(--text); border-color: var(--muted); }
+  .panel-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .panel-title {
+    font-family: var(--font-display); font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  .panel-subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+  .panel-accent-bar { height: 3px; border-radius: 2px; margin-bottom: 2rem; }
+  .info-block { margin-bottom: 2rem; }
+  .info-block h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 1rem; }
+  .stat-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .stat-box {
+    flex: 1; min-width: 130px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem;
+    text-align: center;
+  }
+  .stat-num { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 0.25rem; }
+  .stat-label { font-size: 0.78rem; color: var(--muted); }
+  .fact-list { list-style: none; }
+  .fact-list li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem; line-height: 1.6;
+    display: flex; gap: 0.75rem; align-items: flex-start;
+  }
+  .fact-list li:last-child { border-bottom: none; }
+  .fact-list li::before { content: '›'; color: var(--accent); font-size: 1.2rem; line-height: 1.3; flex-shrink: 0; }
+
+  /* ── QUIZ ── */
+  .quiz-section { margin-top: 2rem; }
+  .quiz-section h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 1.25rem; }
+  .quiz-q {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .quiz-q-text { font-size: 0.95rem; font-weight: 600; margin-bottom: 1rem; line-height: 1.5; }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.5rem; }
+  .quiz-opt {
+    padding: 10px 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; font-size: 0.88rem; color: var(--text);
+    cursor: pointer; text-align: left; font-family: var(--font-body);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .quiz-opt:hover:not(:disabled) { background: var(--card); border-color: var(--muted); }
+  .quiz-opt.correct { background: rgba(52,211,153,0.12); border-color: var(--accent3); color: var(--accent3); }
+  .quiz-opt.wrong { background: rgba(248,113,113,0.12); border-color: var(--danger); color: var(--danger); }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-explanation { font-size: 0.82rem; color: var(--muted); margin-top: 0.75rem; line-height: 1.5; padding-top: 0.75rem; border-top: 1px solid var(--border); display: none; }
+  .quiz-score-bar {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .score-count { font-family: var(--font-display); font-size: 1.4rem; }
+  .score-text { font-size: 0.85rem; color: var(--muted); }
+  .reset-btn {
+    margin-left: auto; padding: 7px 16px;
+    background: transparent; border: 1px solid var(--border);
+    color: var(--muted); border-radius: 50px; cursor: pointer;
+    font-size: 0.8rem; font-family: var(--font-body);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .reset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── BODY DIAGRAM SECTION ── */
+  #explore { padding-top: 60px; }
+  .body-diagram-wrap {
+    display: flex; gap: 3rem; align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .body-svg-container {
+    flex: 0 0 260px;
+    position: relative;
+  }
+  .body-svg-container svg { width: 100%; height: auto; }
+  .body-region {
+    cursor: pointer;
+    transition: opacity 0.2s;
+    opacity: 0.6;
+  }
+  .body-region:hover { opacity: 1; }
+  .body-region.active { opacity: 1; }
+  .body-info-panel {
+    flex: 1; min-width: 260px;
+  }
+  .system-tab-buttons {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;
+  }
+  .sys-tab {
+    padding: 7px 16px; border-radius: 50px;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    font-family: var(--font-body); transition: all 0.2s;
+  }
+  .sys-tab:hover { border-color: var(--muted); color: var(--text); }
+  .sys-tab.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .body-info-content { display: none; }
+  .body-info-content.show { display: block; animation: fadeUp 0.3s ease; }
+  .body-mini-stat { font-size: 1.8rem; font-family: var(--font-display); color: var(--accent); margin-bottom: 0.25rem; }
+  .body-mini-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .body-mini-facts { list-style: none; }
+  .body-mini-facts li {
+    font-size: 0.9rem; padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border); line-height: 1.5;
+  }
+  .body-mini-facts li:last-child { border-bottom: none; }
+
+  /* ── FUN FACTS TICKER ── */
+  .ticker-wrap {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.5rem;
+    overflow: hidden; position: relative; margin: 2rem 0;
+  }
+  .ticker-label {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--accent); font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .ticker-text {
+    font-size: 0.95rem; color: var(--text);
+    animation: none; line-height: 1.5;
+    min-height: 1.5em;
+    transition: opacity 0.4s;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    from { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: 0.15; }
+    90%  { opacity: 0.15; }
+    to   { transform: translateY(-100px) scale(1); opacity: 0; }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* footer */
+  footer {
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.85rem;
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .systems-grid { grid-template-columns: 1fr; }
+    .body-diagram-wrap { flex-direction: column; }
+    .panel { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">⚕ Ανθρώπινο Σώμα</div>
+  <div class="nav-links">
+    <a href="#systems">Συστήματα</a>
+    <a href="#explore">Εξερεύνηση</a>
+    <a href="#quiz-section">Quiz</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-eyebrow">Διαδραστικός Εκπαιδευτικός Οδηγός</div>
+  <h1 class="hero-title">Ανακάλυψε το<br><span>Ανθρώπινο Σώμα</span></h1>
+  <p class="hero-sub">Εξερεύνησε τα συστήματα του σώματος, μάθε συναρπαστικά γεγονότα και δοκίμασε τις γνώσεις σου με διαδραστικά quiz.</p>
+  <a href="#systems" class="hero-btn">Ξεκίνα την εξερεύνηση</a>
+</div>
+
+<!-- TICKER -->
+<section style="padding-top: 0; padding-bottom: 0; max-width: 1100px; margin: 0 auto;">
+  <div class="ticker-wrap">
+    <div class="ticker-label">💡 Γνωρίζατε ότι...</div>
+    <div class="ticker-text" id="ticker-text">Το ανθρώπινο σώμα αποτελείται από περίπου 37 τρισεκατομμύρια κύτταρα.</div>
+  </div>
+</section>
+
+<!-- SYSTEMS -->
+<section id="systems">
+  <div class="section-label">Τα Βασικά Συστήματα</div>
+  <h2 class="section-title">Εξερεύνησε κάθε σύστημα</h2>
+  <p class="section-sub">Κάνε κλικ σε οποιοδήποτε σύστημα για να δεις λεπτομέρειες, ενδιαφέροντα στοιχεία και να λύσεις το quiz του.</p>
+  <div class="systems-grid" id="systems-grid"></div>
+</section>
+
+<!-- EXPLORE / BODY DIAGRAM -->
+<section id="explore" style="max-width: 1100px; margin: 0 auto;">
+  <div class="section-label">Διαδραστικός Χάρτης</div>
+  <h2 class="section-title">Χάρτης του Σώματος</h2>
+  <p class="section-sub">Επίλεξε ένα σύστημα από τα κουμπιά για να δεις πληροφορίες.</p>
+  <div class="body-diagram-wrap">
+    <!-- Simple SVG body silhouette -->
+    <div class="body-svg-container">
+      <svg viewBox="0 0 200 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#00c8ff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- Body silhouette -->
+        <ellipse cx="100" cy="45" rx="30" ry="35" fill="#1a2235" stroke="#1e2d4a" stroke-width="1.5"/>
+        <!-- Torso -->
+        <path d="M60 78 Q55 120 58 180 L142 180 Q145 120 140 78 Q120 85 100 85 Q80 85 60 78Z" fill="#162035" stroke="#1e2d4a" stroke-width="1.5"/>
+        <!-- Hips -->
+        <path d="M58 180 Q50 220 55 250 L145 250 Q150 220 142 180Z" fill="#162035" stroke="#1e2d4a" stroke-width="1.5"/>
+        <!-- Left arm -->
+        <path d="M60 85 Q40 100 35 160 Q45 165 55 160 Q58 110 70 95Z" fill="#1a2235" stroke="#1e2d4a" stroke-width="1.5"/>
+        <!-- Right arm -->
+        <path d="M140 85 Q160 100 165 160 Q155 165 145 160 Q142 110 130 95Z" fill="#1a2235" stroke="#1e2d4a" stroke-width="1.5"/>
+        <!-- Left leg -->
+        <path d="M72 250 Q65 310 67 380 Q77 382 87 380 Q88 310 88 250Z" fill="#1a2235" stroke="#1e2d4a" stroke-width="1.5"/>
+        <!-- Right leg -->
+        <path d="M128 250 Q135 310 133 380 Q123 382 113 380 Q112 310 112 250Z" fill="#1a2235" stroke="#1e2d4a" stroke-width="1.5"/>
+
+        <!-- CLICKABLE REGIONS with labels -->
+        <!-- Brain / Nervous -->
+        <g class="body-region" id="region-nervous" onclick="selectTab('nervous')">
+          <ellipse cx="100" cy="35" rx="22" ry="18" fill="#a78bfa" opacity="0.3"/>
+          <text x="100" y="38" text-anchor="middle" fill="#a78bfa" font-size="8" font-family="Nunito" font-weight="700">Νευρικό</text>
+        </g>
+        <!-- Heart / Circulatory -->
+        <g class="body-region" id="region-circulatory" onclick="selectTab('circulatory')">
+          <ellipse cx="92" cy="115" rx="15" ry="14" fill="#f87171" opacity="0.35"/>
+          <text x="92" y="118" text-anchor="middle" fill="#f87171" font-size="7" font-family="Nunito" font-weight="700">Κυκλοφ.</text>
+        </g>
+        <!-- Lungs / Respiratory -->
+        <g class="body-region" id="region-respiratory" onclick="selectTab('respiratory')">
+          <ellipse cx="113" cy="112" rx="14" ry="15" fill="#00c8ff" opacity="0.3"/>
+          <text x="113" y="115" text-anchor="middle" fill="#00c8ff" font-size="7" font-family="Nunito" font-weight="700">Αναπν.</text>
+        </g>
+        <!-- Digestive -->
+        <g class="body-region" id="region-digestive" onclick="selectTab('digestive')">
+          <ellipse cx="100" cy="160" rx="20" ry="18" fill="#34d399" opacity="0.3"/>
+          <text x="100" y="163" text-anchor="middle" fill="#34d399" font-size="7.5" font-family="Nunito" font-weight="700">Πεπτικό</text>
+        </g>
+        <!-- Muscular -->
+        <g class="body-region" id="region-muscular" onclick="selectTab('muscular')">
+          <ellipse cx="52" cy="130" rx="12" ry="16" fill="#fbbf24" opacity="0.35"/>
+          <text x="52" y="133" text-anchor="middle" fill="#fbbf24" font-size="6.5" font-family="Nunito" font-weight="700">Μυϊκό</text>
+        </g>
+        <!-- Skeletal -->
+        <g class="body-region" id="region-skeletal" onclick="selectTab('skeletal')">
+          <ellipse cx="148" cy="130" rx="12" ry="16" fill="#e2e8f0" opacity="0.3"/>
+          <text x="148" y="133" text-anchor="middle" fill="#e2e8f0" font-size="6.5" font-family="Nunito" font-weight="700">Σκελετ.</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Info panel -->
+    <div class="body-info-panel">
+      <div class="system-tab-buttons" id="tab-buttons"></div>
+      <div id="body-info-contents"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL QUIZ SECTION -->
+<section id="quiz-section" style="max-width: 1100px; margin: 0 auto;">
+  <div class="section-label">Δοκίμασε τις γνώσεις σου</div>
+  <h2 class="section-title">Μεγάλο Quiz</h2>
+  <p class="section-sub">10 ερωτήσεις από όλα τα συστήματα του σώματος. Πόσες μπορείς να απαντήσεις σωστά;</p>
+  <div id="mega-quiz"></div>
+</section>
+
+<footer>
+  <p>Φτιαγμένο με ❤️ για την εκπαίδευση &nbsp;·&nbsp; Ανθρώπινο Σώμα — Διαδραστικός Οδηγός</p>
+</footer>
+
+<!-- MODAL OVERLAY -->
+<div class="overlay" id="overlay" onclick="closePanel(event)">
+  <div class="panel" id="panel-content"></div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────
+const systems = [
+  {
+    id: 'nervous',
+    icon: '🧠',
+    title: 'Νευρικό Σύστημα',
+    color: '#a78bfa',
+    shortDesc: 'Ο κύριος ελεγκτής του σώματος — σκέψη, αισθήσεις, κινήσεις.',
+    facts: ['86 δισεκατομμύρια νευρώνες στον εγκέφαλο', 'Νευρικά σήματα ταξιδεύουν έως 430 km/h', 'Ο εγκέφαλος καταναλώνει το 20% της ενέργειας του σώματος', 'Αποτελείται από Κεντρικό (ΚΝΣ) και Περιφερικό Νευρικό Σύστημα', 'Κάθε νευρώνας μπορεί να συνδεθεί με 10.000 άλλους νευρώνες'],
+    stats: [{ num: '86 δις', label: 'Νευρώνες' }, { num: '430 km/h', label: 'Ταχύτητα σήματος' }, { num: '1.4 kg', label: 'Βάρος εγκεφάλου' }],
+    quiz: [
+      { q: 'Πόσα δισεκατομμύρια νευρώνες έχει ο ανθρώπινος εγκέφαλος;', opts: ['10', '50', '86', '200'], ans: 2, exp: 'Ο εγκέφαλος περιέχει περίπου 86 δισεκατομμύρια νευρώνες.' },
+      { q: 'Με ποια ταχύτητα ταξιδεύουν τα νευρικά σήματα;', opts: ['10 km/h', '100 km/h', '430 km/h', '1000 km/h'], ans: 2, exp: 'Τα νευρικά σήματα μπορούν να ταξιδέψουν έως 430 km/h.' },
+      { q: 'Πόσο ποσοστό της ενέργειας του σώματος καταναλώνει ο εγκέφαλος;', opts: ['5%', '10%', '20%', '40%'], ans: 2, exp: 'Ο εγκέφαλος καταναλώνει περίπου το 20% της ενέργειας του σώματος.' },
+      { q: 'Πώς λέγεται το μεγαλύτερο τμήμα του εγκεφάλου;', opts: ['Παρεγκεφαλίδα', 'Εγκεφαλικός κορμός', 'Εγκεφαλικά ημισφαίρια', 'Θάλαμος'], ans: 2, exp: 'Τα εγκεφαλικά ημισφαίρια (cerebrum) αποτελούν το μεγαλύτερο τμήμα.' }
+    ]
+  },
+  {
+    id: 'circulatory',
+    icon: '❤️',
+    title: 'Κυκλοφορικό Σύστημα',
+    color: '#f87171',
+    shortDesc: 'Μεταφέρει αίμα, οξυγόνο και θρεπτικά σε όλο το σώμα.',
+    facts: ['Η καρδιά χτυπά ~100.000 φορές την ημέρα', '96.000 χιλιόμετρα αιμοφόρα αγγεία στο σώμα', 'Ο ενήλικας έχει ~5 λίτρα αίματος', 'Η καρδιά αντλεί ~7.200 λίτρα αίματος ημερησίως', 'Τα ερυθρά αιμοσφαίρια ζουν ~120 ημέρες'],
+    stats: [{ num: '100.000', label: 'Χτύποι/ημέρα' }, { num: '96.000 km', label: 'Αγγεία' }, { num: '5 λίτρα', label: 'Αίμα' }],
+    quiz: [
+      { q: 'Πόσες φορές χτυπά η καρδιά ενός ενήλικα κάθε μέρα;', opts: ['10.000', '50.000', '100.000', '200.000'], ans: 2, exp: 'Η καρδιά χτυπά περίπου 100.000 φορές την ημέρα.' },
+      { q: 'Πόσα λίτρα αίμα έχει ένας ενήλικας κατά μέσο όρο;', opts: ['2', '3.5', '5', '8'], ans: 2, exp: 'Ο ενήλικας έχει κατά μέσο όρο 5 λίτρα αίματος.' },
+      { q: 'Ποιο αιμοφόρο αγγείο μεταφέρει αίμα από την καρδιά;', opts: ['Φλέβα', 'Αρτηρία', 'Τριχοειδές', 'Λεμφαγγείο'], ans: 1, exp: 'Οι αρτηρίες μεταφέρουν αίμα από την καρδιά προς τα όργανα.' },
+      { q: 'Πόσο ζουν τα ερυθρά αιμοσφαίρια;', opts: ['10 μέρες', '30 μέρες', '120 μέρες', '1 χρόνο'], ans: 2, exp: 'Τα ερυθρά αιμοσφαίρια ζουν περίπου 120 ημέρες.' }
+    ]
+  },
+  {
+    id: 'respiratory',
+    icon: '🫁',
+    title: 'Αναπνευστικό Σύστημα',
+    color: '#00c8ff',
+    shortDesc: 'Προσλαμβάνει οξυγόνο και αποβάλλει διοξείδιο του άνθρακα.',
+    facts: ['Πάνω από 20.000 αναπνοές κάθε μέρα', 'Η επιφάνεια των πνευμόνων = γήπεδο τένις', 'Οι πνεύμονες περιέχουν ~600 εκατομμύρια κυψελίδες', 'Αριστερός πνεύμονας: 2 λοβοί, Δεξιός: 3 λοβοί', 'Εισπνέουμε 11.000 λίτρα αέρα την ημέρα'],
+    stats: [{ num: '20.000+', label: 'Αναπνοές/ημέρα' }, { num: '70 m²', label: 'Επιφάνεια πνευμόνων' }, { num: '600 εκ.', label: 'Κυψελίδες' }],
+    quiz: [
+      { q: 'Πόσες αναπνοές κάνει ένας ενήλικας κάθε μέρα;', opts: ['5.000', '10.000', '20.000', '50.000'], ans: 2, exp: 'Ένας ενήλικας κάνει πάνω από 20.000 αναπνοές ημερησίως.' },
+      { q: 'Πόσους λοβούς έχει ο δεξιός πνεύμονας;', opts: ['2', '3', '4', '5'], ans: 1, exp: 'Ο δεξιός πνεύμονας έχει 3 λοβούς, ενώ ο αριστερός έχει 2.' },
+      { q: 'Πώς λέγονται οι μικροί σάκοι στους πνεύμονες όπου γίνεται η ανταλλαγή αερίων;', opts: ['Βρόγχοι', 'Βρογχίολα', 'Κυψελίδες', 'Τραχεία'], ans: 2, exp: 'Οι κυψελίδες (alveoli) είναι όπου γίνεται η ανταλλαγή οξυγόνου και CO₂.' },
+      { q: 'Τι αέριο εκπνέουμε κυρίως;', opts: ['Οξυγόνο', 'Άζωτο', 'Διοξείδιο του άνθρακα', 'Υδρογόνο'], ans: 2, exp: 'Εκπνέουμε κυρίως διοξείδιο του άνθρακα (CO₂) το οποίο παράγεται από τον μεταβολισμό.' }
+    ]
+  },
+  {
+    id: 'digestive',
+    icon: '🫃',
+    title: 'Πεπτικό Σύστημα',
+    color: '#34d399',
+    shortDesc: 'Μετατρέπει την τροφή σε ενέργεια και θρεπτικά συστατικά.',
+    facts: ['Ο πεπτικός σωλήνας έχει συνολικό μήκος ~9 μέτρα', 'Το στομάχι χωρά 1-2 λίτρα τροφής', '100 τρισεκατομμύρια βακτήρια ζουν στο έντερο', 'Το λεπτό έντερο έχει μήκος 6-7 μέτρα', 'Χρειάζονται 24-72 ώρες για πλήρη πέψη'],
+    stats: [{ num: '9 μέτρα', label: 'Πεπτικός σωλήνας' }, { num: '100 τρις', label: 'Βακτήρια εντέρου' }, { num: '1.7 λίτρα', label: 'Σίελος/ημέρα' }],
+    quiz: [
+      { q: 'Πόσα μέτρα μήκος έχει ο πεπτικός σωλήνας;', opts: ['3 μέτρα', '5 μέτρα', '9 μέτρα', '15 μέτρα'], ans: 2, exp: 'Ο πεπτικός σωλήνας έχει συνολικό μήκος περίπου 9 μέτρα.' },
+      { q: 'Πόσα τρισεκατομμύρια βακτήρια ζουν στο ανθρώπινο έντερο;', opts: ['1', '10', '100', '1.000'], ans: 2, exp: 'Υπολογίζεται ότι περίπου 100 τρισεκατομμύρια βακτήρια ζουν στο ανθρώπινο έντερο.' },
+      { q: 'Σε ποιο τμήμα του πεπτικού γίνεται η μεγαλύτερη απορρόφηση θρεπτικών;', opts: ['Στόμα', 'Στομάχι', 'Λεπτό έντερο', 'Παχύ έντερο'], ans: 2, exp: 'Το λεπτό έντερο είναι το κύριο όργανο απορρόφησης θρεπτικών συστατικών.' },
+      { q: 'Πόσο χρόνο χρειάζεται η πλήρης πέψη της τροφής;', opts: ['2-4 ώρες', '6-12 ώρες', '24-72 ώρες', '1 εβδομάδα'], ans: 2, exp: 'Η πλήρης διαδρομή της τροφής από το στόμα έως την έξοδο διαρκεί 24-72 ώρες.' }
+    ]
+  },
+  {
+    id: 'muscular',
+    icon: '💪',
+    title: 'Μυϊκό Σύστημα',
+    color: '#fbbf24',
+    shortDesc: 'Επιτρέπει την κίνηση και παράγει θερμότητα στο σώμα.',
+    facts: ['640 μύες στο ανθρώπινο σώμα', 'Αποτελούν το 40% του σωματικού βάρους', 'Ο ισχυρότερος μυς σε αναλογία μεγέθους είναι ο masseter (μάσηση)', 'Οι μύες παράγουν το 85% της θερμότητας του σώματος', 'Για να χαμογελάς χρειάζεσαι 17 μύες, για να συνοφρυωθείς 43'],
+    stats: [{ num: '640', label: 'Μύες' }, { num: '40%', label: 'Του βάρους σώματος' }, { num: '85%', label: 'Θερμότητα σώματος' }],
+    quiz: [
+      { q: 'Πόσοι μύες υπάρχουν στο ανθρώπινο σώμα;', opts: ['200', '400', '640', '1000'], ans: 2, exp: 'Το ανθρώπινο σώμα διαθέτει περίπου 640 μύες.' },
+      { q: 'Ποιο ποσοστό του σωματικού βάρους αντιπροσωπεύουν οι μύες;', opts: ['20%', '30%', '40%', '60%'], ans: 2, exp: 'Οι μύες αποτελούν περίπου το 40% του συνολικού σωματικού βάρους.' },
+      { q: 'Ποιο είδος μυός ελέγχεται ακούσια;', opts: ['Γραμμωτός μυς', 'Λείος μυς', 'Σκελετικός μυς', 'Τένοντας'], ans: 1, exp: 'Ο λείος μυς (όπως στα εσωτερικά όργανα) λειτουργεί ακούσια.' },
+      { q: 'Πόσους μύες χρειάζεσαι για να χαμογελάσεις;', opts: ['5', '17', '30', '43'], ans: 1, exp: 'Χρειάζεσαι 17 μύες για να χαμογελάσεις και 43 για να συνοφρυωθείς!' }
+    ]
+  },
+  {
+    id: 'skeletal',
+    icon: '🦴',
+    title: 'Σκελετικό Σύστημα',
+    color: '#e2e8f0',
+    shortDesc: 'Στηρίζει το σώμα, προστατεύει τα όργανα και παράγει αίμα.',
+    facts: ['206 οστά στον ενήλικα', 'Τα νεογέννητα έχουν ~300 οστά', 'Τα οστά είναι 5× πιο ανθεκτικά από το ατσάλι κατά βάρος', 'Ο μεγαλύτερος μυελός οστών παράγει 200 δισ. ερυθρά αιμοσφαίρια/ημέρα', 'Ο φόρτης του μηριαίου οστού φτάνει τα 30× το βάρος του σώματος'],
+    stats: [{ num: '206', label: 'Οστά ενήλικα' }, { num: '300', label: 'Οστά νεογέννητου' }, { num: '5×', label: 'Πιο ανθεκτικό από ατσάλι' }],
+    quiz: [
+      { q: 'Πόσα οστά έχει ο ενήλικας;', opts: ['150', '180', '206', '250'], ans: 2, exp: 'Ο ενήλικας έχει 206 οστά, ενώ τα νεογέννητα έχουν ~300 που σταδιακά συγχωνεύονται.' },
+      { q: 'Ποιο είναι το μεγαλύτερο οστό του σώματος;', opts: ['Βραχιόνιο', 'Μηριαίο', 'Σπόνδυλος', 'Κλείδα'], ans: 1, exp: 'Το μηριαίο οστό (οστό του μηρού) είναι το μεγαλύτερο και ισχυρότερο οστό του σώματος.' },
+      { q: 'Πού παράγονται τα αιμοσφαίρια;', opts: ['Στο ήπαρ', 'Στους νεφρούς', 'Στον μυελό των οστών', 'Στον σπλήνα'], ans: 2, exp: 'Ο μυελός των οστών παράγει ερυθρά αιμοσφαίρια, λευκοκύτταρα και αιμοπετάλια.' },
+      { q: 'Ποιο είναι το μικρότερο οστό του σώματος;', opts: ['Σφυρί', 'Αμόνι', 'Αναβολέας', 'Υοειδές'], ans: 2, exp: 'Ο αναβολέας (stirrup) στο εσωτερικό αυτί είναι το μικρότερο οστό, μόλις 3mm.' }
+    ]
+  }
+];
+
+const tickerFacts = [
+  'Το ανθρώπινο σώμα αποτελείται από περίπου 37 τρισεκατομμύρια κύτταρα.',
+  'Ο εγκέφαλος παράγει αρκετή ενέργεια για να ανάψει μια λάμπα 25 watt.',
+  'Ο σκελετός ανανεώνεται πλήρως κάθε 10 χρόνια.',
+  'Καθημερινά χάνουμε ~30.000-40.000 κύτταρα δέρματος.',
+  'Το στομάχι παράγει νέο τοίχωμα κάθε 3-4 ημέρες.',
+  'Η καρδιά αντλεί το σύνολο του αίματος κάθε 1 λεπτό.',
+  'Οι πνεύμονες συνολικά έχουν επιφάνεια ίση με γήπεδο τένις.',
+  'Το 60% του σώματος αποτελείται από νερό.',
+  'Κάθε δευτερόλεπτο δημιουργούνται 2,5 εκατομμύρια ερυθρά αιμοσφαίρια.',
+];
+
+// ── RENDER SYSTEMS GRID ────────────────────────────────────────────
+function renderSystemsGrid() {
+  const grid = document.getElementById('systems-grid');
+  grid.innerHTML = systems.map(s => `
+    <div class="system-card" style="--card-color: ${s.color}" onclick="openPanel('${s.id}')">
+      <span class="card-icon">${s.icon}</span>
+      <div class="card-title" style="color:${s.color}">${s.title}</div>
+      <div class="card-desc">${s.shortDesc}</div>
+      <div class="card-facts">${s.facts.slice(0,2).map(f => `<span class="fact-pill">${f}</span>`).join('')}</div>
+      <button class="card-btn" style="--card-color:${s.color}">Εξερεύνηση →</button>
+    </div>
+  `).join('');
+}
+
+// ── MODAL PANEL ───────────────────────────────────────────────────
+function openPanel(id) {
+  const s = systems.find(x => x.id === id);
+  if (!s) return;
+  const scores = getScores();
+  const sc = scores[id] || { correct: 0, answered: 0 };
+
+  document.getElementById('panel-content').innerHTML = `
+    <button class="panel-close" onclick="closePanel()">✕</button>
+    <span class="panel-icon">${s.icon}</span>
+    <div class="panel-title" style="color:${s.color}">${s.title}</div>
+    <div class="panel-subtitle">${s.shortDesc}</div>
+    <div class="panel-accent-bar" style="background:${s.color}"></div>
+
+    <div class="info-block">
+      <h3>Βασικά Στατιστικά</h3>
+      <div class="stat-row">${s.stats.map(st => `
+        <div class="stat-box">
+          <div class="stat-num" style="color:${s.color}">${st.num}</div>
+          <div class="stat-label">${st.label}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="info-block">
+      <h3>Ενδιαφέροντα Γεγονότα</h3>
+      <ul class="fact-list">${s.facts.map(f => `<li><span></span>${f}</li>`).join('')}</ul>
+    </div>
+
+    <div class="quiz-section">
+      <h3>Quiz — ${s.title}</h3>
+      <div class="quiz-score-bar">
+        <div>
+          <div class="score-count" style="color:${s.color}" id="sc-${id}">${sc.correct}/${sc.answered}</div>
+          <div class="score-text">σωστές απαντήσεις</div>
+        </div>
+        <button class="reset-btn" onclick="resetQuiz('${id}')">Επαναφορά</button>
+      </div>
+      ${s.quiz.map((q, qi) => renderQuizQ(q, qi, id, scores)).join('')}
+    </div>
+  `;
+  document.getElementById('overlay').classList.add('show');
+}
+
+function renderQuizQ(q, qi, sysId, scores) {
+  const key = `${sysId}-${qi}`;
+  const saved = (scores._answers || {})[key];
+  return `
+    <div class="quiz-q" id="qq-${sysId}-${qi}">
+      <div class="quiz-q-text">${qi+1}. ${q.q}</div>
+      <div class="quiz-options">${q.opts.map((o,oi) => {
+        let cls = '';
+        let dis = '';
+        if (saved !== undefined) {
+          dis = 'disabled';
+          if (oi === q.ans) cls = 'correct';
+          else if (oi === saved) cls = 'wrong';
+        }
+        return `<button class="quiz-opt ${cls}" ${dis} onclick="answerQ('${sysId}',${qi},${oi})">${o}</button>`;
+      }).join('')}</div>
+      <div class="quiz-explanation" id="exp-${sysId}-${qi}" style="${saved !== undefined ? 'display:block' : ''}">${q.exp}</div>
+    </div>`;
+}
+
+function answerQ(sysId, qi, chosen) {
+  const s = systems.find(x => x.id === sysId);
+  const q = s.quiz[qi];
+  const key = `${sysId}-${qi}`;
+  const scores = getScores();
+  if (!scores._answers) scores._answers = {};
+  if (scores._answers[key] !== undefined) return;
+
+  scores._answers[key] = chosen;
+  if (!scores[sysId]) scores[sysId] = { correct: 0, answered: 0 };
+  scores[sysId].answered++;
+  if (chosen === q.ans) scores[sysId].correct++;
+  saveScores(scores);
+
+  const container = document.getElementById(`qq-${sysId}-${qi}`);
+  const btns = container.querySelectorAll('.quiz-opt');
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.ans) b.classList.add('correct');
+    else if (i === chosen) b.classList.add('wrong');
+  });
+  document.getElementById(`exp-${sysId}-${qi}`).style.display = 'block';
+  document.getElementById(`sc-${sysId}`).textContent = `${scores[sysId].correct}/${scores[sysId].answered}`;
+}
+
+function resetQuiz(sysId) {
+  const scores = getScores();
+  delete scores[sysId];
+  const s = systems.find(x => x.id === sysId);
+  if (scores._answers) {
+    s.quiz.forEach((_, qi) => delete scores._answers[`${sysId}-${qi}`]);
+  }
+  saveScores(scores);
+  openPanel(sysId);
+}
+
+function closePanel(e) {
+  if (e && e.target !== document.getElementById('overlay')) return;
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ── SCORE STORAGE ──────────────────────────────────────────────────
+function getScores() { try { return JSON.parse(localStorage.getItem('hbody-scores') || '{}'); } catch { return {}; } }
+function saveScores(s) { try { localStorage.setItem('hbody-scores', JSON.stringify(s)); } catch {} }
+
+// ── BODY DIAGRAM TABS ─────────────────────────────────────────────
+function renderBodyTabs() {
+  const btnWrap = document.getElementById('tab-buttons');
+  const contentWrap = document.getElementById('body-info-contents');
+  btnWrap.innerHTML = systems.map(s => `
+    <button class="sys-tab" id="tab-${s.id}" onclick="selectTab('${s.id}')">${s.icon} ${s.title.split(' ')[0]}</button>
+  `).join('');
+  contentWrap.innerHTML = systems.map(s => `
+    <div class="body-info-content" id="info-${s.id}">
+      <div class="body-mini-stat" style="color:${s.color}">${s.stats[0].num}</div>
+      <div class="body-mini-label">${s.stats[0].label}</div>
+      <ul class="body-mini-facts">${s.facts.map(f => `<li>• ${f}</li>`).join('')}</ul>
+    </div>
+  `).join('');
+  selectTab('nervous');
+}
+
+function selectTab(id) {
+  document.querySelectorAll('.sys-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.body-info-content').forEach(c => c.classList.remove('show'));
+  document.querySelectorAll('.body-region').forEach(r => r.classList.remove('active'));
+  const tab = document.getElementById(`tab-${id}`);
+  const info = document.getElementById(`info-${id}`);
+  const region = document.getElementById(`region-${id}`);
+  if (tab) { tab.classList.add('active'); const s = systems.find(x=>x.id===id); tab.style.background=s.color; tab.style.borderColor=s.color; tab.style.color='#080d1a'; }
+  document.querySelectorAll('.sys-tab:not(.active)').forEach(b => { b.style.background=''; b.style.borderColor=''; b.style.color=''; });
+  if (info) info.classList.add('show');
+  if (region) region.classList.add('active');
+}
+
+// ── MEGA QUIZ ─────────────────────────────────────────────────────
+function renderMegaQuiz() {
+  const allQ = [];
+  systems.forEach(s => s.quiz.forEach((q, qi) => allQ.push({ ...q, sysId: s.id, qi, color: s.color, icon: s.icon, sysTitle: s.title })));
+  // shuffle
+  for (let i = allQ.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [allQ[i], allQ[j]] = [allQ[j], allQ[i]];
+  }
+  const chosen = allQ.slice(0, 10);
+  let state = { answers: {}, score: 0 };
+
+  const wrap = document.getElementById('mega-quiz');
+  wrap.innerHTML = `
+    <div class="quiz-score-bar">
+      <div>
+        <div class="score-count" style="color:var(--accent)" id="mega-score">0/0</div>
+        <div class="score-text">σωστές απαντήσεις</div>
+      </div>
+      <button class="reset-btn" onclick="renderMegaQuiz()">Νέο Quiz ↺</button>
+    </div>
+    ${chosen.map((q, i) => `
+      <div class="quiz-q" id="mq-${i}">
+        <div style="font-size:0.75rem;color:${q.color};font-weight:700;margin-bottom:0.5rem;letter-spacing:0.1em;text-transform:uppercase">${q.icon} ${q.sysTitle}</div>
+        <div class="quiz-q-text">${i+1}. ${q.q}</div>
+        <div class="quiz-options">${q.opts.map((o, oi) => `<button class="quiz-opt" onclick="answerMega(${i},${oi},${q.ans},'${q.exp}')">${o}</button>`).join('')}</div>
+        <div class="quiz-explanation" id="mexp-${i}">${q.exp}</div>
+      </div>
+    `).join('')}
+  `;
+
+  window._megaState = { answered: 0, correct: 0 };
+}
+
+function answerMega(qi, chosen, ans, exp) {
+  const container = document.getElementById(`mq-${qi}`);
+  const btns = container.querySelectorAll('.quiz-opt');
+  if (btns[0].disabled) return;
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === ans) b.classList.add('correct');
+    else if (i === chosen) b.classList.add('wrong');
+  });
+  document.getElementById(`mexp-${qi}`).style.display = 'block';
+  const st = window._megaState;
+  st.answered++;
+  if (chosen === ans) st.correct++;
+  document.getElementById('mega-score').textContent = `${st.correct}/${st.answered}`;
+}
+
+// ── TICKER ────────────────────────────────────────────────────────
+let tickerIdx = 0;
+function rotateTicker() {
+  const el = document.getElementById('ticker-text');
+  el.style.opacity = '0';
+  setTimeout(() => {
+    tickerIdx = (tickerIdx + 1) % tickerFacts.length;
+    el.textContent = tickerFacts[tickerIdx];
+    el.style.opacity = '1';
+  }, 400);
+}
+setInterval(rotateTicker, 4000);
+
+// ── PARTICLES ─────────────────────────────────────────────────────
+function createParticles() {
+  const hero = document.getElementById('hero');
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*10+8}s;
+      animation-delay:${Math.random()*10}s;
+      background:${Math.random() > 0.5 ? '#00c8ff' : '#a78bfa'};
+    `;
+    hero.appendChild(p);
+  }
+}
+
+// ── SMOOTH SCROLL ─────────────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ── INIT ──────────────────────────────────────────────────────────
+renderSystemsGrid();
+renderBodyTabs();
+renderMegaQuiz();
+createParticles();
+</script>
+</body>
+</html>
